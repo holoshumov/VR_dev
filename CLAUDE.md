@@ -6,9 +6,10 @@
 
 - Працюй тільки в теці `%USERPROFILE%\VR_dev`. Це окремий git-репозиторій, не змішуй його з іншим кодом.
 - Нічого не встановлюй і не створюй поза цією машиною (MacBook для цього курсу не використовується).
-- Перед встановленням програм, видаленням файлів або `git push` — запитай мене.
+- **Працюй автономно (рішення від 2026-12-05):** не питай мене про дрібниці. Сам встановлюй потрібні для лаб інструменти (winget, Unity CLI) і Unity-пакети, сам приймай технічні рішення в межах методички й записуй їх у `labN/NOTES.md`.
+- Питай мене лише про те, що можу зробити тільки я: вхід в акаунти й ліцензії (Unity, Photon, Meta), вибір варіанта 6-ї лаби, тест на фізичному шоломі, `git push`, видалення моїх файлів поза репозиторієм. Листи не надсилай ніколи.
 - Коміть після кожного завершеного кроку з коротким повідомленням українською.
-- Якщо методичка лаби лежить у `labN\task\` — спочатку прочитай її і склади план, покажи мені, і лише тоді починай.
+- Методички: `docs/Лабораторні роботи.pdf` (офіційна, має пріоритет), `docs/labs-plan.md` (робочий план), `labN/task/`. Перед лабою прочитай вимоги, запиши план у `labN/NOTES.md` і виконуй без очікування підтвердження.
 
 ## Крок 0. Перевірка і встановлення середовища
 
@@ -29,11 +30,31 @@
 $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
 ```
 
-Що я роблю вручну (нагадай мені, якщо не зроблено):
+**Стан (2026-12-05):** встановлено Git 2.56 + LFS, Unity Hub 4.0.2 (MSIX), VS Code, VS 2022 Community (+ workload Game development with Unity), Node.js.
 
-1. Unity Hub → вхід → Installs → **Unity 6 LTS** (або версія з методички) з модулями: Android Build Support (+ OpenJDK, Android SDK & NDK), Windows Build Support.
-2. Visual Studio Installer → workload **Game development with Unity**.
-3. Якщо є шолом Quest: застосунок Meta Quest Link + Developer Mode у Meta Horizon на телефоні.
+- **Unity CLI** 1.3.0: `%LOCALAPPDATA%\Unity\bin\unity.exe` (у PATH користувача). Unity Hub 4 більше не має `--headless`; редактори й модулі ставити через `unity install <версія> -m <модулі> --cm --accept-eula --non-interactive`, список — `unity editors`.
+- **Редактор:** Unity **6000.3.30f1** (Unity 6.3 LTS), модулі Android (OpenJDK, SDK, NDK) і Windows IL2CPP. Шлях: `C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe` (видно в Unity Hub). Unity CLI не може сам підняти права з сесії Claude Code — запускай його через `Start-Process powershell -Verb RunAs` (студент підтверджує UAC), лог у `Logs/`.
+
+Що робить тільки студент (нагадай, якщо не зроблено):
+
+1. Вхід в акаунт Unity в Unity Hub і Personal-ліцензія — без неї редактор не запускається навіть у batchmode.
+2. Якщо є шолом Quest: Meta Quest Link + Developer Mode у Meta Horizon на телефоні.
+
+## Як працювати з Unity без GUI
+
+Редактор запускай у batchmode (проєкт не має бути відкритий у GUI одночасно):
+
+```powershell
+$unity = "C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe"
+& $unity -batchmode -quit -projectPath "$env:USERPROFILE\VR_dev\Project" -executeMethod <Клас.Метод> -logFile "$env:USERPROFILE\VR_dev\Logs\unity.log"
+```
+
+- **Сцени, префаби, матеріали** створюй Editor-скриптами в `Project/Assets/Editor/` (`EditorSceneManager`, `PrefabUtility`, `AssetDatabase`) і запускай через `-executeMethod`. Так зміни відтворювані й видно в git.
+- **Пакети** — правкою `Project/Packages/manifest.json`; Unity розв'яже їх при наступному запуску.
+- **Компіляція** — перевіряй лог на `error CS` після кожного запуску.
+- **Тести** — Unity Test Framework: `-runTests -testPlatform PlayMode -testResults <xml>` (без `-quit`).
+- **Скріншоти** — Editor-метод, що рендерить камеру в `RenderTexture` і зберігає PNG у `labN/screenshots/` (не використовуй `-nographics`).
+- **Збірка під Windows** — `BuildPipeline.BuildPlayer` в Editor-скрипті, вихід у `Builds/` (ігнорується git).
 
 ## Крок 1. Структура репозиторію
 
@@ -53,7 +74,7 @@ VR_dev/
 
 Якщо репозиторію ще немає: `git init -b main`, `git lfs install`, перевір `git config user.name/user.email` (якщо порожньо — запитай мене), перший коміт.
 
-Unity-проєкт створюється один раз (у лабі 1) з командного рядка (шлях до Unity.exe знайди в `C:\Program Files\Unity\Hub\Editor\<версія>\Editor\`). Методичка вимагає URP — якщо `-createProject` дає Built-in, перевести проєкт на URP (пакет com.unity.render-pipelines.universal + Pipeline Asset) або попросити мене створити проєкт з шаблону «Universal 3D» у Unity Hub:
+Unity-проєкт створюється один раз (у лабі 1) з командного рядка (Unity.exe — див. «Стан» вище). Методичка вимагає URP — якщо `-createProject` дає Built-in, перевести проєкт на URP (пакет com.unity.render-pipelines.universal + Pipeline Asset) або попросити мене створити проєкт з шаблону «Universal 3D» у Unity Hub:
 
 ```powershell
 & "<Unity.exe>" -batchmode -quit -createProject "$env:USERPROFILE\VR_dev\Project"
