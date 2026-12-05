@@ -1,0 +1,119 @@
+﻿[Lab6] AUTOTEST start role=Host duration=34s
+[Lab6] approve client=0 room='Цех-1' name='Хост-ПК'
+[Lab6] avatar spawned owner=0 name='Хост-ПК' local=True
+[Lab6] server started room='Цех-1' port=7790 host=True
+[Lab6] client connected id=0 connectedClients=1
+[Lab6] У кімнаті, мій номер: 0
+[Lab6] Створено кімнату «Цех-1», порт 7790
+[Lab6] AUTOTEST connected localClientId=0
+[Lab6] AUTOTEST detail Gear found, active=True spawned=True
+[Lab6] AUTOTEST t=0 role=host clients=1
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=1 role=host clients=1
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=2 role=host clients=1
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=3 role=host clients=1
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] approve client=1 room='Цех-1' name='Гравець-2'
+[Lab6] avatar spawned owner=1 name='Гравець-2' local=False
+[Lab6] AUTOTEST t=4 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(0.00;1.60;0.00) left=(-0.25;1.10;0.30) right=(0.25;1.10;0.30)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] client connected id=1 connectedClients=2
+[Lab6] AUTOTEST t=5 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.84;1.60;-3.64) left=(1.20;1.29;-3.60) right=(1.80;1.11;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=6 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.99;1.60;-4.10) left=(1.20;1.03;-3.60) right=(1.80;0.92;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=7 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.68;1.60;-4.46) left=(1.20;0.97;-3.60) right=(-3.44;1.00;2.71)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=8 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.21;1.60;-4.40) left=(1.20;1.29;-3.60) right=(-3.55;1.00;2.85)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] Gear: owner 0 -> 1 (local client 0)
+[Lab6] Gear: holder nobody -> 1
+[Lab6] Gear: server gave ownership to client 1
+[Lab6] AUTOTEST t=9 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.00;1.60;-3.97) left=(1.20;1.08;-3.60) right=(-3.35;1.39;3.17)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.37;1.39;3.16)
+[Lab6] AUTOTEST t=10 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.25;1.60;-3.57) left=(1.20;0.93;-3.60) right=(-2.79;1.40;3.19)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.81;1.40;3.20)
+[Lab6] AUTOTEST t=11 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.73;1.60;-3.56) left=(1.20;1.26;-3.60) right=(-2.56;1.40;2.78)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.56;1.40;2.79)
+[Lab6] AUTOTEST t=12 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(2.00;1.60;-3.96) left=(1.20;1.13;-3.60) right=(-2.96;1.40;2.46)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.94;1.40;2.46)
+[Lab6] AUTOTEST t=13 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.80;1.60;-4.40) left=(1.20;0.91;-3.60) right=(-3.47;1.40;2.64)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.46;1.40;2.63)
+[Lab6] AUTOTEST t=14 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.33;1.60;-4.47) left=(1.20;1.23;-3.60) right=(-3.45;1.40;3.09)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.45;1.40;3.09)
+[Lab6] AUTOTEST t=15 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.01;1.60;-4.11) left=(1.20;1.18;-3.60) right=(-2.91;1.40;3.23)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.92;1.40;3.23)
+[Lab6] AUTOTEST t=16 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.15;1.60;-3.65) left=(1.20;0.91;-3.60) right=(-2.80;1.40;3.19)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.80;1.40;3.19)
+[Lab6] Gear: holder 1 -> nobody
+[Lab6] Gear: released by client 1, owner stays 1
+[Lab6] AUTOTEST t=17 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.60;1.60;-3.51) left=(1.20;1.18;-3.60) right=(1.80;1.28;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=18 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.97;1.60;-3.82) left=(1.20;1.23;-3.60) right=(1.80;0.95;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=19 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.90;1.60;-4.30) left=(1.20;0.91;-3.60) right=(1.80;1.04;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=20 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.46;1.60;-4.50) left=(1.20;1.13;-3.60) right=(1.80;1.29;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=21 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.06;1.60;-4.24) left=(1.20;1.27;-3.60) right=(1.80;0.99;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=22 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.06;1.60;-3.76) left=(1.20;0.93;-3.60) right=(1.80;0.99;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=23 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.47;1.60;-3.50) left=(1.20;1.07;-3.60) right=(1.80;1.29;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=24 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.90;1.60;-3.70) left=(1.20;1.29;-3.60) right=(1.80;1.04;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=25 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.97;1.60;-4.17) left=(1.20;0.97;-3.60) right=(1.80;0.95;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=26 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.60;1.60;-4.49) left=(1.20;1.02;-3.60) right=(1.80;1.28;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=27 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.15;1.60;-4.35) left=(1.20;1.30;-3.60) right=(1.80;1.10;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=28 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.01;1.60;-3.89) left=(1.20;1.02;-3.60) right=(1.80;0.92;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=29 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.33;1.60;-3.53) left=(1.20;0.97;-3.60) right=(1.80;1.25;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=30 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(1.80;1.60;-3.60) left=(1.20;1.29;-3.60) right=(1.80;1.15;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=31 role=host clients=2
+[Lab6]   remote avatar owner=1 name='Гравець-2' head=(2.00;1.60;-4.04) left=(1.20;1.07;-3.60) right=(1.80;0.91;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] avatar despawned owner=1
+[Lab6] Gear: owner 1 -> 0 (local client 0, I am owner now)
+[Lab6] client disconnected id=1
+[Lab6] AUTOTEST t=32 role=host clients=1
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=33 role=host clients=1
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST RESULT role=Host PASS players=2 remoteHeadShift=1.00m remoteSamples=28 detailOwnedByClient=True detailShift=1.07m
+[Lab6] avatar despawned owner=0
+[Lab6] client disconnected id=0

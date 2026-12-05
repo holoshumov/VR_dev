@@ -34,6 +34,7 @@ namespace Lab6
         // Що побачили (для підсумку).
         private int maxConnected;
         private readonly Dictionary<ulong, Vector3> firstRemoteHead = new Dictionary<ulong, Vector3>();
+        private readonly Dictionary<ulong, float> firstSeen = new Dictionary<ulong, float>();
         private float maxRemoteHeadShift;
         private int remoteSamples;
         private bool sawDetailOwnedByClient;
@@ -44,7 +45,7 @@ namespace Lab6
         // Клієнтська «рука» для захоплення.
         private XRDirectInteractor testHand;
         private NetworkGrabbable detail;
-        private bool grabbed, released;
+        private bool grabbed, released, grabFailLogged;
 
         private void Start()
         {
@@ -59,6 +60,7 @@ namespace Lab6
             network = NetworkManager.Singleton;
             isHostRole = args.Mode == NetworkMode.Host || args.Mode == NetworkMode.Server;
             Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None); // лог без стеків — легше читати
+            Application.targetFrameRate = 60; // як у звичайній грі (у -nographics кадрів інакше тисячі за секунду)
 
             // Шолома немає: вимикаємо Tracked Pose Driver, щоб самим задавати позиції голови й контролерів.
             if (LocalXRRig.Instance != null)
@@ -67,10 +69,7 @@ namespace Lab6
                     driver.enabled = false;
             }
 
-            GameObject detailObject = GameObject.Find(detailName);
-            detail = detailObject != null ? detailObject.GetComponent<NetworkGrabbable>() : null;
-            if (detail != null)
-                detailStart = detail.transform.position;
+            // Деталь шукаємо після під'єднання (FindDetail): у клієнта мережеві об'єкти сцени активуються лише після синхронізації.
 
             Lab6Log.Info("AUTOTEST start role=" + args.Mode + " duration=" + args.AutoTestSeconds.ToString(CultureInfo.InvariantCulture) + "s");
             StartCoroutine(Run());
@@ -91,6 +90,7 @@ namespace Lab6
 
             float connectedAt = Time.realtimeSinceStartup;
             Lab6Log.Info("AUTOTEST connected localClientId=" + network.LocalClientId);
+            FindDetail();
             float nextReport = 0f;
 
             while (Time.realtimeSinceStartup - start < args.AutoTestSeconds)
@@ -118,6 +118,18 @@ namespace Lab6
             Finish(Evaluate(out string details), details);
         }
 
+        private void FindDetail()
+        {
+            foreach (NetworkGrabbable candidate in FindObjectsByType<NetworkGrabbable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (candidate.name == detailName)
+                    detail = candidate;
+            }
+            if (detail != null)
+                detailStart = detail.transform.position;
+            Lab6Log.Info("AUTOTEST detail " + detailName + (detail != null ? " found, active=" + detail.gameObject.activeInHierarchy + " spawned=" + detail.IsSpawned : " NOT FOUND"));
+        }
+
         /// <summary>«Рух шолома»: голова ходить по колу, руки погойдуються. У хоста амплітуда менша.</summary>
         private void AnimateRig(float t)
         {
@@ -131,7 +143,7 @@ namespace Lab6
             rig.head.rotation = Quaternion.Euler(0f, Mathf.Sin(t * 0.5f) * 40f, 0f);
             rig.leftHand.position = origin + new Vector3(-0.3f, 1.1f + Mathf.Sin(t * 2f) * 0.2f, 0.4f);
 
-            if (!grabbed || released)
+            if (isHostRole || released || t < GrabAt - 1.5f)
                 rig.rightHand.position = origin + new Vector3(0.3f, 1.1f + Mathf.Cos(t * 2f) * 0.2f, 0.4f);
         }
 
@@ -142,25 +154,38 @@ namespace Lab6
             if (rig == null || detail == null)
                 return;
 
-            if (testHand == null && t > GrabAt - 1f)
-                testHand = CreateTestHand(rig.rightHand);
+            // За 1,5 с до захоплення підводимо руку до деталі: XRDirectInteractor має «відчути» її своїм тригером
+            // (фізика повідомляє про дотик лише в наступних кадрах), інакше CanSelect поверне false.
+            if (!grabbed && t > GrabAt - 1.5f)
+            {
+                if (testHand == null)
+                    testHand = CreateTestHand(rig.rightHand);
+                rig.rightHand.position = detail.transform.position;
+            }
 
             if (!grabbed && t >= GrabAt)
             {
-                grabbed = true;
                 detailStart = detail.transform.position;
-                rig.rightHand.position = detailStart;              // рука біля деталі
                 testHand.selectInput.manualPerformed = true;       // «натиснули Grip»
                 var grab = detail.GetComponent<XRGrabInteractable>();
-                grab.interactionManager.SelectEnter((IXRSelectInteractor)testHand, (IXRSelectInteractable)grab);
-                Lab6Log.Info("AUTOTEST client grabbed " + detail.name + " at " + Lab6Log.V(detailStart));
+                if (!grab.isSelected)
+                    grab.interactionManager.SelectEnter((IXRSelectInteractor)testHand, (IXRSelectInteractable)grab);
+                grabbed = grab.isSelected;                         // якщо не вийшло — повторимо в наступному кадрі
+                if (grabbed)
+                    Lab6Log.Info("AUTOTEST client grabbed " + detail.name + " at " + Lab6Log.V(detailStart));
+                else if (t > GrabAt + 2f && !grabFailLogged)
+                {
+                    grabFailLogged = true;
+                    Lab6Log.Warn("AUTOTEST grab is not possible yet (no select)");
+                }
             }
 
             if (grabbed && !released)
             {
-                // Піднімаємо деталь на 0,4 м і водимо по колу радіусом 0,5 м над верстаком.
-                float phase = (t - GrabAt) * 1.2f;
-                rig.rightHand.position = detailStart + new Vector3(Mathf.Cos(phase) * 0.5f - 0.5f, 0.4f, Mathf.Sin(phase) * 0.5f);
+                // Піднімаємо деталь на 0,4 м і водимо по колу (~0,5 м) над верстаком.
+                // Останню секунду рука нерухома над верстаком — деталь кладуть, а не кидають.
+                float phase = (Mathf.Min(t, ReleaseAt - 1f) - GrabAt) * 1.2f;
+                rig.rightHand.position = detailStart + new Vector3(0.5f - Mathf.Cos(phase) * 0.5f, 0.4f, Mathf.Sin(phase) * 0.4f);
 
                 if (t >= ReleaseAt)
                 {
@@ -172,16 +197,22 @@ namespace Lab6
                     Lab6Log.Info("AUTOTEST client released " + detail.name + " at " + Lab6Log.V(detail.transform.position));
                 }
             }
+
+            // Тестова рука повторює правий контролер.
+            if (testHand != null)
+                testHand.transform.SetPositionAndRotation(rig.rightHand.position, rig.rightHand.rotation);
         }
 
         /// <summary>Невидима «рука» (XRDirectInteractor), кнопку Grip якої натискаємо з коду (ManualValue).</summary>
-        private static XRDirectInteractor CreateTestHand(Transform parent)
+        private static XRDirectInteractor CreateTestHand(Transform follow)
         {
             var go = new GameObject("AutoTest Hand");
-            go.transform.SetParent(parent, false);
+            // Не дитина Right Controller: XRInputModalityManager вимикає контролери, коли їх не відстежує шолом.
+            go.transform.position = follow.position;
             var trigger = go.AddComponent<SphereCollider>();
             trigger.isTrigger = true;
             trigger.radius = 0.05f;
+            go.AddComponent<Rigidbody>().isKinematic = true; // щоб тригер працював і з кінематичними деталями
             var hand = go.AddComponent<XRDirectInteractor>();
             hand.selectInput.inputSourceMode = XRInputButtonReader.InputSourceMode.ManualValue;
             hand.selectInput.manualPerformed = false;
@@ -199,6 +230,11 @@ namespace Lab6
             foreach (PlayerAvatar avatar in PlayerAvatar.All)
             {
                 if (avatar.IsOwner)
+                    continue;
+                // Перші 2 с після появи аватара не рахуємо: гравець ще переноситься в свою точку появи.
+                if (!firstSeen.TryGetValue(avatar.OwnerClientId, out float seenAt))
+                    firstSeen[avatar.OwnerClientId] = seenAt = Time.realtimeSinceStartup;
+                if (Time.realtimeSinceStartup - seenAt < 2f)
                     continue;
                 if (!firstRemoteHead.TryGetValue(avatar.OwnerClientId, out Vector3 first))
                 {

@@ -291,12 +291,18 @@ namespace Lab6.EditorTools
             GameObject label = GameObject.Find("Label_Stand");
             if (label != null && label.TryGetComponent(out TextMesh text))
                 text.text = "ЛАБОРАТОРНА 6 — МУЛЬТИПЛЕЄР\n\nПанель лобі ліворуч: Host / Join\nДеталі на верстаку — спільні:\nвізьміть, і інші гравці це побачать";
+
+            // Сокета в Lab6 немає — підпис верстака теж міняємо.
+            GameObject benchLabel = GameObject.Find("Label_Workbench");
+            if (benchLabel != null && benchLabel.TryGetComponent(out TextMesh benchText))
+                benchText.text = "ВЕРСТАК — СПІЛЬНІ ДЕТАЛІ\nвізьміть деталь: інші гравці бачать її рух";
         }
 
         /// <summary>
         /// NetworkManager + UnityTransport (UDP) + наш NetworkSessionManager.
         /// Player Prefab = аватар; Connection Approval увімкнено (перевірка кімнати);
-        /// Scene Management вимкнено: обидві копії вже мають цю сцену, мережеві об'єкти в ній зіставляються за хешем.
+        /// Scene Management увімкнено: клієнт синхронізує сцену сервера (у нас вона вже завантажена — Netcode її не перезавантажує)
+        /// і зіставляє мережеві об'єкти сцени (деталі, SessionInfo) за GlobalObjectIdHash.
         /// </summary>
         private static void CreateNetworkManager(GameObject avatarPrefab, NetworkPrefabsList prefabsList)
         {
@@ -310,7 +316,7 @@ namespace Lab6.EditorTools
             manager.NetworkConfig.PlayerPrefab = avatarPrefab;
             manager.NetworkConfig.Prefabs.NetworkPrefabsLists = new List<NetworkPrefabsList> { prefabsList };
             manager.NetworkConfig.ConnectionApproval = true;
-            manager.NetworkConfig.EnableSceneManagement = false;
+            manager.NetworkConfig.EnableSceneManagement = true; // без нього клієнт знищує in-scene об'єкти й чекає їх як префаби
             manager.NetworkConfig.TickRate = 30;
 
             go.AddComponent<NetworkSessionManager>();

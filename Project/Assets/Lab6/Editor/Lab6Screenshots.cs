@@ -55,18 +55,18 @@ namespace Lab6.EditorTools
 
                 // Віддалені гравці: клієнт 1 тримає шестерню над верстаком, клієнт 2 стоїть біля стенда.
                 GameObject gear = GameObject.Find("Gear");
-                Vector3 gearPos = new Vector3(-2.9f, 1.35f, 2.6f);
+                Vector3 gearPos = new Vector3(-2.9f, 1.3f, 3.25f);
                 gear.transform.position = gearPos;
-                temporary.Add(PlaceAvatar(1, "Гравець 1", new Vector3(-2.6f, 0f, 1.9f), -20f,
-                    gearPos + new Vector3(0.05f, -0.02f, -0.05f), new Vector3(-2.3f, 1.05f, 2.2f)));
-                temporary.Add(PlaceAvatar(2, "Оператор 2", new Vector3(1.8f, 0f, 1.5f), 20f,
-                    new Vector3(1.55f, 1.1f, 1.8f), new Vector3(2.1f, 1.3f, 1.85f)));
+                temporary.Add(PlaceAvatar(1, "Гравець 1", new Vector3(-2.9f, 0f, 4.1f), 180f,
+                    gearPos + new Vector3(0.03f, 0.02f, 0.05f), new Vector3(-2.45f, 1.1f, 3.6f)));
+                temporary.Add(PlaceAvatar(2, "Оператор 2", new Vector3(1.0f, 0f, 1.6f), 200f,
+                    new Vector3(1.2f, 1.1f, 1.25f), new Vector3(0.65f, 1.15f, 1.3f)));
 
                 // 02 — вигляд хоста: віддалені аватари і деталь, яку несе гравець 1.
                 RenderShot(Path.Combine(outputDir, "02_host_view_remote_avatars.png"), eye, new Vector3(-0.8f, 1.2f, 2.2f), 70f);
 
                 // 03 — крупно: аватар гравця 1 з деталлю в руці (колір і підпис).
-                RenderShot(Path.Combine(outputDir, "03_remote_avatar_with_detail.png"), new Vector3(-1.4f, 1.6f, 0.4f), new Vector3(-2.6f, 1.35f, 2.1f), 50f);
+                RenderShot(Path.Combine(outputDir, "03_remote_avatar_with_detail.png"), new Vector3(-2.2f, 1.65f, 1.4f), new Vector3(-2.85f, 1.45f, 3.6f), 55f);
 
                 // 04 — загальний план цеху згори.
                 RenderShot(Path.Combine(outputDir, "04_overview.png"), new Vector3(0f, 10f, -8.5f), new Vector3(0f, 0f, 1f), 60f);
