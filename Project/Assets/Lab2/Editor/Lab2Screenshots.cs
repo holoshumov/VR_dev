@@ -72,8 +72,8 @@ namespace Lab2.EditorTools
 
                 // 04 і 05 — сокет крупно: порожній (жовтий) і з встановленою шестернею (зелений).
                 Vector3 snap = Lab2Builder.SnapZonePosition;
-                Vector3 closeCam = snap + new Vector3(-0.25f, 0.45f, -0.6f);
-                Vector3 closeTarget = snap + new Vector3(0f, 0.08f, 0f);
+                Vector3 closeCam = snap + new Vector3(-0.25f, 0.5f, -0.75f);
+                Vector3 closeTarget = snap + new Vector3(0f, 0.16f, 0f);
                 RenderShot(temporary, Path.Combine(outputDir, "04_snap_zone_empty.png"), closeCam, closeTarget, 45f);
 
                 ShowGearInSocket();
@@ -104,8 +104,8 @@ namespace Lab2.EditorTools
             origin.transform.SetPositionAndRotation(position, rotation);
             origin.Camera.transform.position = position + Vector3.up * EyeHeight;
 
-            PoseController(origin.transform, "Left Controller", position + rotation * new Vector3(-0.22f, 1.15f, 0.35f), rotation);
-            PoseController(origin.transform, "Right Controller", position + rotation * new Vector3(0.22f, 1.15f, 0.35f), rotation);
+            PoseController(origin.transform, "Left Controller", position + rotation * new Vector3(-0.2f, 1.25f, 0.3f), rotation);
+            PoseController(origin.transform, "Right Controller", position + rotation * new Vector3(0.2f, 1.25f, 0.3f), rotation);
         }
 
         private static void PoseController(Transform rigRoot, string name, Vector3 position, Quaternion rigRotation)

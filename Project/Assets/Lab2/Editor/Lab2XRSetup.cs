@@ -6,6 +6,7 @@ using UnityEditor.XR.Management;
 using UnityEditor.XR.Management.Metadata;
 using UnityEditor.XR.OpenXR.Features;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 using UnityEngine.XR.Management;
 using UnityEngine.XR.OpenXR;
 using UnityEngine.XR.OpenXR.Features;
@@ -52,6 +53,7 @@ namespace Lab2.EditorTools
             ConfigureOpenXRFeatures(BuildTargetGroup.Android, true);
 
             ConfigureInteractionSimulator();
+            ApplyStarterAssetsShaders();
             ConfigureAndroidPlayer();
 
             AssetDatabase.SaveAssets();
@@ -189,6 +191,47 @@ namespace Lab2.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(asset);
             Debug.Log("[Lab2] XR Interaction Simulator увімкнено для Play Mode у редакторі.");
+        }
+
+        /// <summary>
+        /// Матеріали Starter Assets збережені зі стандартним шейдером Built-in (у URP вони рожеві).
+        /// MaterialPipelineHandler зі семпла сам підміняє шейдер на URP при відкритті редактора;
+        /// тут робимо те саме явно і зберігаємо, щоб це працювало й у batchmode та у збірці.
+        /// </summary>
+        public static void ApplyStarterAssetsShaders()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:MaterialPipelineHandler"))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var handler = AssetDatabase.LoadAssetAtPath<MaterialPipelineHandler>(path);
+                if (handler == null)
+                    continue;
+
+                // Список «матеріал -> шейдер URP» зберігається в приватному полі m_ShaderContainers, читаємо його через SerializedObject.
+                SerializedProperty list = new SerializedObject(handler).FindProperty("m_ShaderContainers");
+                for (int i = 0; i < list.arraySize; i++)
+                {
+                    SerializedProperty item = list.GetArrayElementAtIndex(i);
+                    var material = item.FindPropertyRelative("material").objectReferenceValue as Material;
+                    if (material == null)
+                        continue;
+
+                    Shader urpShader = item.FindPropertyRelative("useSRPShaderName").boolValue
+                        ? Shader.Find(item.FindPropertyRelative("scriptableRenderPipelineShaderName").stringValue)
+                        : item.FindPropertyRelative("scriptableRenderPipelineShader").objectReferenceValue as Shader;
+
+                    if (urpShader == null)
+                        continue;
+
+                    // Не порівнюємо з поточним шейдером: семпл міг уже підмінити його в пам'яті при завантаженні редактора,
+                    // але не записати на диск. Тому завжди позначаємо матеріал зміненим і зберігаємо.
+
+                    material.shader = urpShader;
+                    EditorUtility.SetDirty(material);
+                    AssetDatabase.SaveAssetIfDirty(material); // одразу записуємо .mat на диск
+                    Debug.Log("[Lab2] " + material.name + " -> " + urpShader.name);
+                }
+            }
         }
 
         /// <summary>Мінімальні налаштування Android під Meta Quest (на випадок тесту на шоломі).</summary>

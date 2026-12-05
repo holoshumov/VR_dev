@@ -288,7 +288,7 @@ namespace Lab2.EditorTools
             CreatePart(PrimitiveType.Cube, "Leg_3", bench, new Vector3(-1.4f, 0.415f, 0.5f), legScale, metal);
             CreatePart(PrimitiveType.Cube, "Leg_4", bench, new Vector3(1.4f, 0.415f, 0.5f), legScale, metal);
 
-            CreateLabel("Label_Workbench", bench, new Vector3(0f, 1.75f, 0.55f),
+            CreateLabel("Label_Workbench", bench, new Vector3(0f, 1.5f, 0.55f),
                 "ВЕРСТАК\nвізьміть деталь і поставте в жовту зону", 0.08f);
         }
 
