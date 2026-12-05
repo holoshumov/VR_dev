@@ -1,0 +1,105 @@
+﻿[Lab6] AUTOTEST start role=Client duration=28s
+[Lab6] Під'єднання до 127.0.0.1:7790, кімната «Цех-1»...
+[Lab6] avatar spawned owner=0 name='Хост-ПК' local=False
+[Lab6] room name from server: 'Цех-1'
+[Lab6] avatar spawned owner=1 name='Гравець-2' local=True
+[Lab6] connected to host as client id=1
+[Lab6] У кімнаті, мій номер: 1
+[Lab6] AUTOTEST connected localClientId=1
+[Lab6] AUTOTEST detail Gear found, active=True spawned=True
+[Lab6] AUTOTEST t=0 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.14;1.60;-4.14) left=(-0.30;1.30;-3.60) right=(0.30;1.09;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=1 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.20;1.60;-3.98) left=(-0.30;1.05;-3.60) right=(0.30;0.91;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=2 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.08;1.60;-3.82) left=(-0.30;0.95;-3.60) right=(0.30;1.23;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=3 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.11;1.60;-3.83) left=(-0.30;1.28;-3.60) right=(0.30;1.18;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] Gear: local grab by client 1, requesting ownership
+[Lab6] AUTOTEST client grabbed Gear at (-3.55;1.00;2.85)
+[Lab6] AUTOTEST t=4 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.20;1.60;-4.00) left=(-0.30;1.10;-3.60) right=(0.30;0.91;-3.60)
+[Lab6]   detail Gear owner=0 holder=nobody pos=(-3.55;1.00;2.85)
+[Lab6] Gear: owner 0 -> 1 (local client 1, I am owner now)
+[Lab6] Gear: holder nobody -> 1
+[Lab6] AUTOTEST t=5 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.10;1.60;-4.17) left=(-0.30;0.93;-3.60) right=(0.30;1.20;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.23;1.40;3.22)
+[Lab6] AUTOTEST t=6 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.09;1.60;-4.18) left=(-0.30;1.26;-3.60) right=(0.30;1.21;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.68;1.40;3.12)
+[Lab6] AUTOTEST t=7 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.20;1.60;-4.02) left=(-0.30;1.13;-3.60) right=(0.30;0.91;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.61;1.40;2.67)
+[Lab6] AUTOTEST t=8 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.12;1.60;-3.84) left=(-0.30;0.91;-3.60) right=(0.30;1.16;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.10;1.40;2.45)
+[Lab6] AUTOTEST t=9 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.07;1.60;-3.81) left=(-0.30;1.23;-3.60) right=(0.30;1.24;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.53;1.40;2.75)
+[Lab6] AUTOTEST t=10 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.20;1.60;-3.96) left=(-0.30;1.17;-3.60) right=(0.30;0.92;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-3.34;1.40;3.17)
+[Lab6] AUTOTEST t=11 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.14;1.60;-4.14) left=(-0.30;0.91;-3.60) right=(0.30;1.11;-3.60)
+[Lab6]   detail Gear owner=1 holder=1 pos=(-2.79;1.40;3.19)
+[Lab6] Gear: local release by client 1 pos=(-2.79;1.40;3.19)
+[Lab6] AUTOTEST client released Gear at (-2.79;1.40;3.19)
+[Lab6] Gear: holder 1 -> nobody
+[Lab6] AUTOTEST t=12 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.05;1.60;-4.19) left=(-0.30;1.19;-3.60) right=(0.30;1.27;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.39;3.19)
+[Lab6] AUTOTEST t=13 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.19;1.60;-4.06) left=(-0.30;1.22;-3.60) right=(0.30;0.94;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=14 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.15;1.60;-3.87) left=(-0.30;0.91;-3.60) right=(0.30;1.06;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=15 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.03;1.60;-3.80) left=(-0.30;1.15;-3.60) right=(0.30;1.29;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=16 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.18;1.60;-3.92) left=(-0.30;1.25;-3.60) right=(0.30;0.97;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=17 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.17;1.60;-4.11) left=(-0.30;0.92;-3.60) right=(0.30;1.02;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=18 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.00;1.60;-4.20) left=(-0.30;1.10;-3.60) right=(0.30;1.29;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=19 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.17;1.60;-4.11) left=(-0.30;1.28;-3.60) right=(0.30;1.02;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=20 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.18;1.60;-3.92) left=(-0.30;0.95;-3.60) right=(0.30;0.97;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=21 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.02;1.60;-3.80) left=(-0.30;1.06;-3.60) right=(0.30;1.29;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=22 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.16;1.60;-3.88) left=(-0.30;1.29;-3.60) right=(0.30;1.05;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=23 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.19;1.60;-4.06) left=(-0.30;0.98;-3.60) right=(0.30;0.95;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=24 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(0.05;1.60;-4.19) left=(-0.30;1.01;-3.60) right=(0.30;1.27;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=25 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.14;1.60;-4.15) left=(-0.30;1.29;-3.60) right=(0.30;1.11;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=26 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.20;1.60;-3.97) left=(-0.30;1.04;-3.60) right=(0.30;0.91;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST t=27 role=client clients=2
+[Lab6]   remote avatar owner=0 name='Хост-ПК' head=(-0.07;1.60;-3.82) left=(-0.30;0.96;-3.60) right=(0.30;1.24;-3.60)
+[Lab6]   detail Gear owner=1 holder=nobody pos=(-2.79;1.00;3.19)
+[Lab6] AUTOTEST RESULT role=Client PASS players=2 remoteHeadShift=0.40m remoteSamples=28 becameOwner=True grabbed=True released=True
+[Lab6] avatar despawned owner=1
+[Lab6] avatar despawned owner=0
+[Lab6] disconnected from host: [Disconnect Event][Client-1][TransportClientId-4294967296][TransportShutdown] NetworkConnectionManager was shutdown. The transport was shutdown.
+[Lab6] Від'єднано: [Disconnect Event][Client-1][TransportClientId-4294967296][TransportShutdown] NetworkConnectionManager was shutdown. The transport was shutdown.
