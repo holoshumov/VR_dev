@@ -1,0 +1,25 @@
+{
+    "name": "Lab5.Editor",
+    "rootNamespace": "Lab5.EditorTools",
+    "references": [
+        "Lab5.Runtime",
+        "Lab3.Runtime",
+        "Lab3.Editor",
+        "Lab2.Editor",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.CoreUtils",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

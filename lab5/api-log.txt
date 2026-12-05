@@ -1,0 +1,205 @@
+Лаба 5 — журнал запитів до mock REST API (curl -i з консолі Windows / Git Bash), 2026-12-05T03:55:29Z
+Сервер: cd lab5/server && npm start  →  http://localhost:3000
+
+================================================================
+$ curl -i http://localhost:3000/api/health
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 67
+Date: Sat, 05 Dec 2026 03:55:29 GMT
+
+{"status":"ok","uptimeSeconds":1,"time":"2026-12-05T03:55:29.712Z"}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/machines
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 474
+Date: Sat, 05 Dec 2026 03:55:29 GMT
+
+{"machines":[{"id":"lathe-01","name":"Токарний верстат ТВ-16","type":"lathe","location":"Ділянка механообробки"},{"id":"mill-02","name":"Фрезерний верстат ФВ-32","type":"mill","location":"Ділянка механообробки"},{"id":"press-03","name":"Гідравлічний прес П-100","type":"press","location":"Заготівельна ділянка"}],"count":3,"serverTime":"2026-12-05T03:55:29.796Z"}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/machines/lathe-01/telemetry
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 177
+Date: Sat, 05 Dec 2026 03:55:29 GMT
+
+{"machineId":"lathe-01","name":"Токарний верстат ТВ-16","temperature":52.2,"rpm":634,"vibration":2.25,"status":"running","timestamp":"2026-12-05T03:55:29.878Z"}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/machines/lathe-01/telemetry
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 177
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"machineId":"lathe-01","name":"Токарний верстат ТВ-16","temperature":51.4,"rpm":624,"vibration":1.82,"status":"running","timestamp":"2026-12-05T03:55:32.019Z"}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/machines/mill-02/telemetry
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 179
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"machineId":"mill-02","name":"Фрезерний верстат ФВ-32","temperature":66.9,"rpm":1486,"vibration":3.89,"status":"running","timestamp":"2026-12-05T03:55:32.104Z"}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/machines/unknown/telemetry
+----------------------------------------------------------------
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Content-Length: 58
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"error":"Верстат 'unknown' не знайдено"}
+
+
+Тіло POST (файл report.json, UTF-8):
+{"userId":"Голошумов В.","startedAtUtc":"2026-12-05T09:00:00Z","sentAtUtc":"2026-12-05T09:01:00Z","durationSeconds":60.0,"totalQuestions":4,"correctAnswers":3,"mistakes":1,"score":0.75,"passed":true,"stepLog":["[00:00] Старт інструктажу","[01:00] Завершено: правильно з першої спроби 3 з 4, помилок 1"],"source":"VR Workshop / Lab5_Telemetry","platform":"curl"}
+
+================================================================
+$ curl -i -X POST -H Content-Type: application/json --data-binary @report.json http://localhost:3000/api/reports
+----------------------------------------------------------------
+HTTP/1.1 201 Created
+Location: /api/reports/R-0001
+Content-Type: application/json; charset=utf-8
+Content-Length: 126
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"id":"R-0001","receivedAt":"2026-12-05T03:55:32.368Z","message":"Звіт прийнято (1 у базі)","totalReports":1}
+
+
+================================================================
+$ curl -i -X POST -H Content-Type: application/json -d {"userId":"","totalQuestions":1,"correctAnswers":5} http://localhost:3000/api/reports
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Content-Length: 535
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"error":"Некоректний звіт: userId: непорожній рядок; durationSeconds: число >= 0; mistakes: ціле >= 0; correctAnswers не може перевищувати totalQuestions; startedAtUtc: дата ISO 8601; stepLog: масив рядків","details":["userId: непорожній рядок","durationSeconds: число >= 0","mistakes: ціле >= 0","correctAnswers не може перевищувати totalQuestions","startedAtUtc: дата ISO 8601","stepLog: масив рядків"]}
+
+
+================================================================
+$ curl -i -X POST -H Content-Type: application/json -d {bad json http://localhost:3000/api/reports
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Content-Length: 65
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"error":"Тіло запиту — некоректний JSON"}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/reports
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 502
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"reports":[{"id":"R-0001","receivedAt":"2026-12-05T03:55:32.368Z","userId":"Голошумов В.","startedAtUtc":"2026-12-05T09:00:00Z","sentAtUtc":"2026-12-05T09:01:00Z","durationSeconds":60,"totalQuestions":4,"correctAnswers":3,"mistakes":1,"score":0.75,"passed":true,"stepLog":["[00:00] Старт інструктажу","[01:00] Завершено: правильно з першої спроби 3 з 4, помилок 1"],"source":"VR Workshop / Lab5_Telemetry","platform":"curl"}],"count":1}
+
+
+================================================================
+$ curl -i http://localhost:3000/api/machines?fail=503
+----------------------------------------------------------------
+HTTP/1.1 503 Service Unavailable
+Content-Type: application/json; charset=utf-8
+Content-Length: 78
+Date: Sat, 05 Dec 2026 03:55:32 GMT
+
+{"error":"Штучна помилка сервера (fail=503)","status":503}
+
+
+================================================================
+$ curl -i -m 2 "http://localhost:3000/api/health?delay=5000"   (клієнтський тайм-аут 2 с)
+----------------------------------------------------------------
+curl exit code: 28 (28 = operation timed out)
+
+
+================================================================
+$ curl -i http://localhost:3001/api/health   (порт, де сервера немає)
+----------------------------------------------------------------
+curl: (7) Failed to connect to localhost:3001 after 14 ms: Could not connect to server
+curl exit code: 7 (7 = connection refused)
+
+
+================================================================
+Консоль сервера (npm start) під час цих curl-запитів:
+----------------------------------------------------------------
+Mock API цеху слухає http://localhost:3000  (звіти: data/reports.json)
+2026-12-05T03:55:29.717Z  GET  /api/health  -> 200  (6 ms)
+2026-12-05T03:55:29.796Z  GET  /api/machines  -> 200  (1 ms)
+2026-12-05T03:55:29.879Z  GET  /api/machines/lathe-01/telemetry  -> 200  (2 ms)
+2026-12-05T03:55:32.020Z  GET  /api/machines/lathe-01/telemetry  -> 200  (1 ms)
+2026-12-05T03:55:32.105Z  GET  /api/machines/mill-02/telemetry  -> 200  (1 ms)
+2026-12-05T03:55:32.201Z  GET  /api/machines/unknown/telemetry  -> 404  (1 ms)
+  звіт R-0001: Голошумов В., правильно 3/4, помилок 1
+2026-12-05T03:55:32.370Z  POST /api/reports  -> 201  (23 ms)
+2026-12-05T03:55:32.464Z  POST /api/reports  -> 400  (1 ms)
+2026-12-05T03:55:32.562Z  POST /api/reports  -> 400  (1 ms)
+2026-12-05T03:55:32.657Z  GET  /api/reports  -> 200  (3 ms)
+2026-12-05T03:55:32.752Z  GET  /api/machines?fail=503  -> 503  (0 ms)
+
+================================================================
+Консоль сервера під час запуску зібраного Builds/Lab5/Lab5.exe (автооновлення кожні 5 с):
+----------------------------------------------------------------
+Mock API цеху слухає http://localhost:3000  (звіти: data/reports.json)
+2026-12-05T03:54:13.341Z  GET  /api/machines  -> 200  (7 ms)
+2026-12-05T03:54:13.909Z  GET  /api/machines/lathe-01/telemetry  -> 200  (2 ms)
+2026-12-05T03:54:18.913Z  GET  /api/machines/lathe-01/telemetry  -> 200  (1 ms)
+2026-12-05T03:54:23.918Z  GET  /api/machines/lathe-01/telemetry  -> 200  (1 ms)
+
+Player.log (Lab5.exe):
+[Lab5][HTTP] GET http://localhost:3000/api/machines → 200 OK, 574 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → 200 OK, 4 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → 200 OK, 3 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → 200 OK, 4 мс
+
+================================================================
+Запити з Unity Editor (консоль Unity під час Lab5Screenshots.Capture — реальні запити з редактора):
+----------------------------------------------------------------
+[Lab5][HTTP] GET https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json → 200 OK, 193 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines → 200 OK, 19 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → 200 OK, 13 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/mill-02/telemetry → 200 OK, 18 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/press-03/telemetry → 200 OK, 7 мс
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry?fail=503 → HTTP 503: Штучна помилка сервера (fail=503)
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry?delay=7000 → Тайм-аут: сервер не відповів
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → Сервер недоступний (Cannot connect to destination host)
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → 200 OK, 14 мс
+[Lab5][HTTP] POST http://localhost:3000/api/reports → 201 OK, 39 мс
+[Lab5][HTTP] POST http://localhost:3000/api/reports → Сервер недоступний (Cannot connect to destination host)
+[Lab5][HTTP] GET http://localhost:3000/api/machines/lathe-01/telemetry → 200 OK, 14 мс
+[Lab5][HTTP] POST http://localhost:3000/api/reports → 201 OK, 29 мс
+
+Консоль сервера під час цих запитів:
+Mock API цеху слухає http://localhost:3000  (звіти: тимчасовий файл)
+2026-12-05T03:51:21.130Z  GET  /api/machines  -> 200  (6 ms)
+2026-12-05T03:51:21.144Z  GET  /api/machines/lathe-01/telemetry  -> 200  (1 ms)
+2026-12-05T03:51:22.434Z  GET  /api/machines/mill-02/telemetry  -> 200  (1 ms)
+2026-12-05T03:51:22.586Z  GET  /api/machines/press-03/telemetry  -> 200  (1 ms)
+2026-12-05T03:51:22.863Z  GET  /api/machines/lathe-01/telemetry?fail=503  -> 503  (1 ms)
+Mock API цеху слухає http://localhost:3000  (звіти: тимчасовий файл)
+2026-12-05T03:51:25.728Z  GET  /api/machines/lathe-01/telemetry  -> 200  (9 ms)
+  звіт R-0001: Голошумов В., правильно 3/4, помилок 1
+2026-12-05T03:51:25.935Z  POST /api/reports  -> 201  (24 ms)
+Mock API цеху слухає http://localhost:3000  (звіти: тимчасовий файл)
+2026-12-05T03:51:27.094Z  GET  /api/machines/lathe-01/telemetry  -> 200  (6 ms)
+  звіт R-0002: Голошумов В., правильно 3/4, помилок 1
+2026-12-05T03:51:27.124Z  POST /api/reports  -> 201  (21 ms)
