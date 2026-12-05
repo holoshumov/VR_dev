@@ -255,6 +255,40 @@ function titlePage(lab, info) {
   ];
 }
 
+// Remove // and /* */ comments (C# and JS) outside string literals, then drop
+// lines left empty by that and collapse repeated blank lines.
+function stripComments(src) {
+  let out = '', i = 0;
+  const n = src.length;
+  while (i < n) {
+    const c = src[i], d = src[i + 1];
+    if (c === '/' && d === '/') { while (i < n && src[i] !== '\n') i++; out += '\u0000'; continue; }
+    if (c === '/' && d === '*') { i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) i++; i += 2; out += '\u0000'; continue; }
+    if (c === '@' && d === '"') { // C# verbatim string
+      out += '@"'; i += 2;
+      while (i < n) { if (src[i] === '"' && src[i + 1] === '"') { out += '""'; i += 2; continue; } if (src[i] === '"') break; out += src[i++]; }
+      out += '"'; i++; continue;
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      out += c; i++;
+      while (i < n && src[i] !== c && !(c !== '`' && src[i] === '\n')) { if (src[i] === '\\') out += src[i++]; out += src[i++]; }
+      if (i < n) out += src[i++];
+      continue;
+    }
+    out += c; i++;
+  }
+  const lines = [];
+  for (let line of out.split(/\r?\n/)) {
+    const hadComment = line.includes('\u0000');
+    line = line.replace(/\u0000/g, '').replace(/\s+$/, '');
+    if (hadComment && !line.trim()) continue;
+    if (!line.trim() && (!lines.length || !lines[lines.length - 1].trim())) continue;
+    lines.push(line);
+  }
+  // no blank line right after an opening brace or before a closing one
+  return lines.filter((l, k) => !(l === '' && ((lines[k - 1] || '').trim().endsWith('{') || (lines[k + 1] || '').trim().startsWith('}'))));
+}
+
 // ---------- report ----------
 const INCLUDE = /^(Середовище|Чому Netcode|Що зроблено|Сцена|Мережева архітектура|Mock-сервер|Ключові скрипти|Скрипти|Перевірка|Як запустити|Проблеми)/;
 
@@ -303,7 +337,7 @@ function build(lab) {
   for (const rel of info.listings) {
     const src = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/^﻿/, '').replace(/\s+$/, '');
     body.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [new TextRun({ text: rel.replace(/^Project\//, ''), bold: true })] }));
-    body.push(...codeBlock(src.split(/\r?\n/), 17));
+    body.push(...codeBlock(stripComments(src), 17));
   }
 
   const doc = new Document({
