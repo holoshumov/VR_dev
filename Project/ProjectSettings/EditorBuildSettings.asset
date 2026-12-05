@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Lab2/Scenes/Lab2_VR.unity
     guid: 40fdb517f86b28a49a6e42506925d9d5
+  - enabled: 1
+    path: Assets/Lab3/Scenes/Lab3_SpatialUI.unity
+    guid: 174fc3cc24e46fd4a9602fea5f6ec64f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 9b96bd9268f082c4a8dd7360fe64233c, type: 2}
